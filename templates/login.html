@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+
+  <form id="loginForm" class="bg-white shadow-md rounded-lg p-8 max-w-sm w-full">
+    <h2 class="text-2xl font-bold mb-6 text-center">Login</h2>
+
+    <div class="mb-5">
+      <label for="id" class="block mb-2 text-sm font-medium text-gray-900">Employee ID</label>
+      <input type="text" id="id" placeholder="Enter your ID" autocomplete="off"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" required>
+    </div>
+
+    <div class="mb-5">
+      <label for="password" class="block mb-2 text-sm font-medium text-gray-900">Password</label>
+      <input type="password" id="password" placeholder="Enter your password"
+        class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5" required>
+    </div>
+
+    <button type="submit"
+      class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full px-5 py-2.5 text-center">
+      Login
+    </button>
+
+    <p class="mt-4 text-sm text-center text-gray-600">
+    <a href="/change-password-page" class="text-blue-600 hover:underline">
+        Forgot / Change Password?
+    </a>
+    </p>
+
+    <div class="text-center mt-4">
+    <a href="/signup-page" 
+        class="text-blue-600 hover:text-blue-800 font-medium">
+        Don’t have an account? Signup
+    </a>
+    </div>
+
+  </form>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const id = document.getElementById("id").value;
+      const password = document.getElementById("password").value;
+
+      const response = await fetch(`/login?id=${id}&password=${password}`, {
+        method: "POST",
+        redirect: "follow"
+      });
+
+      if (response.redirected) {
+        window.location.href = response.url;
+      } else {
+        const result = await response.json();
+        alert(result.detail || "Login failed");
+      }
+    });
+  </script>
+
+</body>
+</html>

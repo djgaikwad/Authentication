@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity Logs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        .log-container {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .log-line {
+            font-family: monospace;
+            padding: 3px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h2> <center>System Activity Logs</center></h2>
+    <div class="log-container">
+        {% for line in logs %}
+            <div class="log-line">{{ line }}</div>
+        {% endfor %}
+    </div>
+</body>
+</html>

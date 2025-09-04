@@ -1,0 +1,8 @@
+I want to create a application using fast api in which:
+1. I want signup, login, logout and change password format authentication related functions.
+2. After login it will redirect to page having text "Hi {Name}, Welcome to SBI."
+3. No multiple login session for each accounts.
+4. We are having Data.csv in which we have user data like ID,Name,Password,Designation.
+5. Generated Logs will be store at activity.log and access by only admin (Designation).
+6. login by ID and password. employee ID as ID input by user while account creation.
+7. Keep the track of login and log out. Logout session for user only once after login.

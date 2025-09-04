@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+  <div class="bg-white shadow-lg rounded-2xl p-10 text-center w-96">
+    <h1 class="text-2xl font-bold text-gray-800 mb-4">Hi {{ name }},</h1>
+    <h2 class="text-xl text-gray-600 mb-6">Welcome to 
+      <span class="font-semibold text-blue-600">SBI</span> 🎉
+    </h2>
+
+    <!-- Logout Button -->
+    <button onclick="logoutUser()"
+      class="w-full px-5 py-2.5 mb-3 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-300">
+      Logout
+    </button>
+
+    <!-- Show Logs Button only if Admin -->
+{% if designation == 'admin' %}
+    <p>
+        <a href="/logs?id={{ id }}" target="_blank">
+            View Activity Logs
+        </a>
+    </p>
+{% endif %}
+
+  </div>
+
+  <script>
+    async function logoutUser() {
+      const response = await fetch(`/logout?id={{ id }}`, { method: "POST" });
+      if (response.ok) {
+        alert("You have been logged out.");
+        window.location.href = "/login-page"; // change if you have login route
+      } else {
+        const result = await response.json();
+        alert(result.detail || "Logout failed");
+      }
+    }
+
+    async function viewLogs() {
+      const response = await fetch(`/logs?id={{ id }}&password=YOUR_PASSWORD`); 
+      if (response.ok) {
+        const data = await response.json();
+        alert("Logs:\n\n" + data.logs.join(""));
+      } else {
+        const result = await response.json();
+        alert(result.detail || "Failed to fetch logs");
+      }
+    }
+  </script>
+</body>
+</html>
